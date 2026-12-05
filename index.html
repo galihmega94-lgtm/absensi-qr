@@ -543,6 +543,9 @@
     // ===== 2. KONFIGURASI FONNTE WA (TERPISAH KELAS 6 & KELAS 4B) =====
     const FONNTE_GROUP_ID_KELAS_6 = "6281252213992-1626004596@g.us";
     const FONNTE_GROUP_ID_KELAS_4B = "120363316196124429@g.us";
+    const FONNTE_GROUP_ID_KELAS_5A = "120363296739059898@g.us";
+    const FONNTE_GROUP_ID_KELAS_5B = "120363043682693368@g.us";
+    const FONNTE_GROUP_ID_KELAS_3 = "120363295259935856@g.us";
 
     let dbSiswa = [];
     let dbAbsensi = [];
@@ -629,17 +632,23 @@
       updateUIRole();
     });
 
-    // ===== 4. FONNTE NOTIFIKASI WA (MULTIGROUP KELAS 4B & KELAS 6) =====
+   // ===== 4. FONNTE NOTIFIKASI WA (MULTIGROUP KELAS 3, 4B, 5A, 5B & 6) =====
     async function kirimNotifWaFonnte(nama, kelas, status, waktu) {
       const k = String(kelas).trim().toUpperCase();
       
       let targetGroup = "";
       if (k.includes('4B')) {
         targetGroup = FONNTE_GROUP_ID_KELAS_4B;
+      } else if (k.includes('5A')) {
+        targetGroup = FONNTE_GROUP_ID_KELAS_5A;
+      } else if (k.includes('5B')) {
+        targetGroup = FONNTE_GROUP_ID_KELAS_5B;
+      } else if (k.startsWith('3')) {
+        targetGroup = FONNTE_GROUP_ID_KELAS_3;
       } else if (k.startsWith('6')) {
         targetGroup = FONNTE_GROUP_ID_KELAS_6;
       } else {
-        console.log(`Notifikasi WA dilewati karena ${nama} bukan kelas 4B / Kelas 6 (Kelas: ${kelas})`);
+        console.log(`Notifikasi WA dilewati karena ${nama} bukan kelas target (Kelas: ${kelas})`);
         return;
       }
 
