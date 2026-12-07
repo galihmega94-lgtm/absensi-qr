@@ -541,6 +541,7 @@
     const db = firebase.database();
 
     // ===== 2. KONFIGURASI FONNTE WA (TERPISAH KELAS 6 & KELAS 4B) =====
+ const FONNTE_GROUP_ID_KELAS_1B = "120363425846873920@g.us";
     const FONNTE_GROUP_ID_KELAS_6 = "6281252213992-1626004596@g.us";
     const FONNTE_GROUP_ID_KELAS_4B = "120363316196124429@g.us";
     const FONNTE_GROUP_ID_KELAS_5A = "120363296739059898@g.us";
@@ -632,12 +633,14 @@
       updateUIRole();
     });
 
-   // ===== 4. FONNTE NOTIFIKASI WA (MULTIGROUP KELAS 3, 4B, 5A, 5B & 6) =====
+       // ===== 4. FONNTE NOTIFIKASI WA (MULTIGROUP KELAS 1B, 3, 4B, 5A, 5B & 6) =====
     async function kirimNotifWaFonnte(nama, kelas, status, waktu) {
       const k = String(kelas).trim().toUpperCase();
       
       let targetGroup = "";
-      if (k.includes('4B')) {
+      if (k.includes('1B')) {
+        targetGroup = FONNTE_GROUP_ID_KELAS_1B;
+      } else if (k.includes('4B')) {
         targetGroup = FONNTE_GROUP_ID_KELAS_4B;
       } else if (k.includes('5A')) {
         targetGroup = FONNTE_GROUP_ID_KELAS_5A;
