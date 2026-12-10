@@ -550,7 +550,8 @@
     const FONNTE_GROUP_ID_KELAS_5A = "120363296739059898@g.us";
     const FONNTE_GROUP_ID_KELAS_5B = "120363043682693368@g.us";
     const FONNTE_GROUP_ID_KELAS_3 = "120363295259935856@g.us";
-
+    const FONNTE_GROUP_ID_KELAS_2A =
+ "120363420215166007@g.us"
     let dbSiswa = [];
     let dbAbsensi = [];
     let dbLibur = [];
@@ -651,6 +652,8 @@
         targetGroup = FONNTE_GROUP_ID_KELAS_5B;
       } else if (k.startsWith('3')) {
         targetGroup = FONNTE_GROUP_ID_KELAS_3;
+      } else if (k.startsWith('2A')) {
+        targetGroup = FONNTE_GROUP_ID_KELAS_2A;
       } else if (k.startsWith('6')) {
         targetGroup = FONNTE_GROUP_ID_KELAS_6;
       } else {
